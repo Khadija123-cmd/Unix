@@ -1,0 +1,48 @@
+# ========== guessinggame.sh ==========
+#!/usr/bin/env bash
+
+ask_guess() {
+    echo "Combien de fichiers se trouvent dans le répertoire courant ?"
+    read guess
+}
+
+play_game() {
+    file_count=$(ls -1 | wc -l)
+    echo "Bienvenue dans le jeu ! Devinez le nombre de fichiers :"
+    while true; do
+        ask_guess
+        if [[ ! $guess =~ ^[0-9]+$ ]]; then
+            echo "Veuillez entrer un nombre."
+        elif (( guess < file_count )); then
+            echo "Trop bas."
+        elif (( guess > file_count )); then
+            echo "Trop haut."
+        else
+            echo "Bravo ! Il y a $file_count fichiers."
+            break
+        fi
+    done
+}
+
+play_game
+
+
+# ========== Makefile ==========
+README.md: guessinggame.sh
+	echo "# Projet Guessing Game" > README.md
+	echo "" >> README.md
+	echo "## Informations" >> README.md
+	echo "- Généré le : $$(date)" >> README.md
+	echo "- Lignes de code : $$(wc -l < guessinggame.sh)" >> README.md
+	echo "" >> README.md
+	echo "## Exécution" >> README.md
+	echo "\`\`\`bash" >> README.md
+	echo "bash guessinggame.sh" >> README.md
+	echo "\`\`\`" >> README.md
+
+clean:
+	rm -f README.md
+
+
+# ========== README.md ==========
+# (Généré automatiquement avec la commande `make`)
